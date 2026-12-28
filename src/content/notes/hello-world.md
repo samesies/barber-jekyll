@@ -1,8 +1,7 @@
 ---
-title: "Hello world (sample post, replace me)"
+title: "Hello world"
 date: 2026-12-28
-description: A placeholder post to show how the Notes section works.
-draft: true
+description: Coming soon.
 ---
 
-Add Markdown files to `src/content/notes/`. Set `draft: false` to publish.
+Coming soon.
