@@ -1,6 +1,7 @@
 ---
 layout: post
-title: "London Design Biennale 2016"
+title: "Berdikari VR"
+subtitle: "London Design Biennale 2016"
 date: 2016-09-01
 image: /assets/images/2016_london_biennale/luwarangkasa.jpg
 author: Elian Daiva
@@ -8,6 +9,12 @@ tags:
   - Virtual Reality
   - Unity
   - Interactive Installations
+credits:
+  team:
+    - name: Tomy Herseta
+      role: Art and Design Artist, 3D Texturing
+    - name: Elian Daiva
+      role: Lead Developer
 ---
 <p style="font-size:18px">The first London Design Biennale opened in September 2016 at Somerset House with 37 countries and territories participating (7 – 27 September). Nations from six continents presented newly commissioned works that explored the theme Utopia by Design.
 </p>

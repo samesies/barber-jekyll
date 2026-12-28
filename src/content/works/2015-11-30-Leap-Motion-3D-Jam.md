@@ -1,6 +1,7 @@
 ---
 layout: post
-title: "It's Strange - Meditative VR Experience"
+title: "It's Strange - A Meditative VR Experience"
+subtitle: "Leap Motion 3D Jam 2015"
 date: 2015-11-30
 image: /assets/images/2015_and_previous/its-strange1.png
 author: Elian Daiva
@@ -9,6 +10,17 @@ tags:
   - Unity
   - Oculus Rift
   - Leap Motion 
+credits:
+  client: Labtek Indie
+  team:
+    - name: Chairun Ramadhan
+      role: Lead Game Designer/Developer
+    - name: Izzan Bacharuddin
+      role: Designer
+    - name: Hanif Wicaksono
+      role: Designer
+    - name: Elian Daiva
+      role: Game Developer
 ---
 
 <p style="font-size:18px">This is me and my fellow submission for Leap Motion 3D Jam. This application made by Unity 5, utilising Oculus Rift and Leap Motion for playing it. Its Strange is meant to be a relaxing and meditating game, because we always felt the dizzy with many lags in Oculus rendering, although I believe it related to our cheap GPU. So we make a game that doesn't need the player to be rush or require speed and agility. Our submission was posted leap motion competition <a href="http://blog.leapmotion.com/take-meditative-vr-journey-16-vr-demos/">recap</a>.</p>

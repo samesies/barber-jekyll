@@ -1,8 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Credits from '../../components/Credits.astro';
 import WorkCard from '../../components/WorkCard.astro';
-import { SITE, slugifyTag } from '../../consts';
+import { slugifyTag } from '../../consts';
 
 export async function getStaticPaths() {
   const works = await getCollection('works');
@@ -13,9 +14,10 @@ const { Content } = await render(work);
 const d = work.data;
 const related = all.filter((w) => w.id !== work.id && w.data.tags.some((t) => d.tags.includes(t))).slice(0, 3);
 ---
-<Base title={d.title} description={d.description ?? undefined} image={d.image}>
+<Base title={d.title} description={d.description ?? undefined} image={d.image} showTags>
   <article class="mx-auto max-w-3xl px-6 pt-8">
     <h1 class="font-serif text-4xl font-semibold leading-tight sm:text-5xl">{d.title}</h1>
+    {d.subtitle && <p class="mt-2 text-xl text-stone-500">{d.subtitle}</p>}
     <div class="mt-4 flex flex-wrap items-center gap-3 text-sm text-stone-500">
       <time datetime={d.date.toISOString()}>{d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
       {d.tags.map((t) => <a href={`/tag/${slugifyTag(t)}/`} class="rounded-full border border-stone-300 px-3 py-0.5 hover:border-accent hover:text-accent">{t}</a>)}
@@ -24,9 +26,7 @@ const related = all.filter((w) => w.id !== work.id && w.data.tags.some((t) => d.
     <div class="prose prose-stone prose-lg mt-10 max-w-none prose-a:text-accent">
       <Content />
     </div>
-    <hr class="my-12 border-stone-200" />
-    <p class="text-sm">Posted by <a href={SITE.url} class="font-medium hover:text-accent">{d.author}</a></p>
-    <p class="mt-1 text-sm italic text-stone-500">{SITE.bio}</p>
+    <Credits credits={d.credits} />
   </article>
   {related.length > 0 && (
     <section class="mx-auto mt-20 max-w-6xl px-6">

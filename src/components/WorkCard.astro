@@ -10,6 +10,7 @@ const excerpt = (work.body ?? '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/
       <img src={work.data.image} alt={work.data.title} loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
     </div>
     <h2 class="mt-4 font-serif text-xl font-semibold leading-snug group-hover:text-accent">{work.data.title}</h2>
+    {work.data.subtitle && <p class="text-sm font-medium text-stone-700">{work.data.subtitle}</p>}
     <p class="mt-1 text-sm text-stone-500">{excerpt}…</p>
   </a>
 </article>

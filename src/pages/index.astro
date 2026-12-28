@@ -4,9 +4,12 @@ import WorkCard from '../components/WorkCard.astro';
 import { getCollection } from 'astro:content';
 const works = (await getCollection('works')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<Base>
+<Base showTags>
   <section class="mx-auto max-w-6xl px-6 pt-8">
-    <h1 class="max-w-2xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">Interactive installations, games &amp; virtual reality.</h1>
+    <h1 class="font-serif text-3xl font-semibold leading-tight sm:text-4xl">Selected works, 2015–2018</h1>
+    <p class="mt-3 max-w-2xl text-stone-600">
+      Interactive installations, games and virtual reality from my time as an interaction designer and creative technologist in Indonesia.
+    </p>
     <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
       {works.map((w) => <WorkCard work={w} />)}
     </div>

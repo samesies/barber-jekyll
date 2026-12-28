@@ -1,0 +1,47 @@
+---
+interface Props {
+  credits?: {
+    client?: string;
+    team: { name: string; role: string }[];
+    imageCredit?: { text: string; sources: { label: string; url: string }[] };
+  };
+}
+const { client, team = [{ name: 'Elian Daiva', role: 'Lead Engineer' }], imageCredit } = Astro.props.credits ?? {};
+---
+<section class="mt-14 rounded-2xl border border-stone-200 bg-white/60 p-6 sm:p-8" aria-labelledby="credits-heading">
+  <h2 id="credits-heading" class="font-serif text-2xl font-semibold">Credits</h2>
+  <dl class="mt-5 space-y-6 text-sm">
+    {client && (
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-widest text-stone-500">Commissioned by</dt>
+        <dd class="mt-1 text-base">{client}</dd>
+      </div>
+    )}
+    {team.length > 0 && (
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-widest text-stone-500">Team</dt>
+        <dd>
+          <ul class="mt-2 divide-y divide-stone-200">
+            {team.map((m) => (
+              <li class="flex flex-col gap-0.5 py-2 sm:flex-row sm:justify-between">
+                <span class="text-base font-medium">{m.name}</span>
+                <span class="text-stone-600">{m.role}</span>
+              </li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    )}
+    {imageCredit && (
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-widest text-stone-500">Header image</dt>
+        <dd class="mt-1 text-stone-600">
+          {imageCredit.text}
+          {imageCredit.sources.length > 0 && ' (Source: '}
+          {imageCredit.sources.map((s, i) => (<>{i > 0 && ' / '}<a href={s.url} target="_blank" rel="noopener" class="text-accent underline">{s.label}</a></>))}
+          {imageCredit.sources.length > 0 && ')'}
+        </dd>
+      </div>
+    )}
+  </dl>
+</section>

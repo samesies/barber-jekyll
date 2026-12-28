@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 }
 const { tag, works } = Astro.props;
 ---
-<Base title={tag}>
+<Base title={tag} showTags>
   <section class="mx-auto max-w-6xl px-6 pt-8">
     <p class="text-sm uppercase tracking-widest text-stone-500">Tag</p>
     <h1 class="font-serif text-4xl font-semibold">{tag}</h1>

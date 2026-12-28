@@ -4,8 +4,8 @@ import { SITE } from '../consts';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title?: string; description?: string; image?: string }
-const { title, description = SITE.description, image = SITE.defaultImage } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; showTags?: boolean }
+const { title, description = SITE.description, image = SITE.defaultImage, showTags = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -32,6 +32,6 @@ const ogImage = new URL(image, Astro.site);
   <body class="flex min-h-screen flex-col">
     <Header />
     <main class="flex-1"><slot /></main>
-    <Footer />
+    <Footer showTags={showTags} />
   </body>
 </html>

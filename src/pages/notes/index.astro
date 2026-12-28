@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const notes = (await getCollection('notes', (n) => import.meta.env.DEV || !n.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Notes">
+  <section class="mx-auto max-w-3xl px-6 pt-8">
+    <h1 class="font-serif text-3xl font-semibold sm:text-4xl">Notes</h1>
+    <p class="mt-3 text-stone-600">Occasional writing on things I'm learning and thinking about.</p>
+    <ul class="mt-10 divide-y divide-stone-200">
+      {notes.map((n) => (
+        <li class="py-5">
+          <a href={`/notes/${n.id}/`} class="group block">
+            <time class="text-sm text-stone-500">{n.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+            <h2 class="font-serif text-xl font-semibold group-hover:text-accent">{n.data.title}{n.data.draft && ' (draft)'}</h2>
+            {n.data.description && <p class="mt-1 text-stone-600">{n.data.description}</p>}
+          </a>
+        </li>
+      ))}
+      {notes.length === 0 && <li class="py-5 text-stone-500">Nothing here yet.</li>}
+    </ul>
+  </section>
+</Base>
