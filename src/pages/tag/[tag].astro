@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { slugifyTag } from '../../consts';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  const tags = [...new Set(works.flatMap((w) => w.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag: slugifyTag(tag) },
+    props: { tag, works: works.filter((w) => w.data.tags.includes(tag)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()) },
+  }));
+}
+const { tag, works } = Astro.props;
+---
+<Base title={tag}>
+  <section class="mx-auto max-w-6xl px-6 pt-8">
+    <p class="text-sm uppercase tracking-widest text-stone-500">Tag</p>
+    <h1 class="font-serif text-4xl font-semibold">{tag}</h1>
+    <div class="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">{works.map((w) => <WorkCard work={w} />)}</div>
+  </section>
+</Base>

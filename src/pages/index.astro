@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { getCollection } from 'astro:content';
+const works = (await getCollection('works')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base>
+  <section class="mx-auto max-w-6xl px-6 pt-8">
+    <h1 class="max-w-2xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">Interactive installations, games &amp; virtual reality.</h1>
+    <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      {works.map((w) => <WorkCard work={w} />)}
+    </div>
+  </section>
+</Base>

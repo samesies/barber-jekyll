@@ -1,0 +1,22 @@
+---
+import { SITE, slugifyTag } from '../consts';
+import { getCollection } from 'astro:content';
+const works = await getCollection('works');
+const counts = new Map<string, number>();
+works.forEach((w) => w.data.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
+const tags = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 5);
+---
+<footer class="mt-24 border-t border-stone-200">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-sm text-stone-600 sm:flex-row sm:items-center sm:justify-between">
+    <ul class="flex flex-wrap gap-2">
+      {tags.map(([t]) => (
+        <li><a href={`/tag/${slugifyTag(t)}/`} class="rounded-full border border-stone-300 px-3 py-1 transition hover:border-accent hover:text-accent">{t}</a></li>
+      ))}
+    </ul>
+    <ul class="flex gap-5">
+      {SITE.social.map((s) => (
+        <li><a href={s.url} target="_blank" rel="noopener" class="transition hover:text-accent">{s.name}</a></li>
+      ))}
+    </ul>
+  </div>
+</footer>

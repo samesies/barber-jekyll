@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { work: CollectionEntry<'works'> }
+const { work } = Astro.props;
+const excerpt = (work.body ?? '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/<figcaption[\s\S]*?<\/figcaption>/g, '').replace(/<iframe[\s\S]*?<\/iframe>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().split(' ').slice(0, 30).join(' ');
+---
+<article class="group">
+  <a href={`/works/${work.id}/`} class="block">
+    <div class="aspect-[4/3] overflow-hidden rounded-xl bg-stone-200">
+      <img src={work.data.image} alt={work.data.title} loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+    </div>
+    <h2 class="mt-4 font-serif text-xl font-semibold leading-snug group-hover:text-accent">{work.data.title}</h2>
+    <p class="mt-1 text-sm text-stone-500">{excerpt}…</p>
+  </a>
+</article>

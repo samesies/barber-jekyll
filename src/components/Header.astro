@@ -1,0 +1,20 @@
+---
+import { SITE } from '../consts';
+const path = Astro.url.pathname;
+const links = [{ href: '/', label: 'Works' }, { href: '/about/', label: 'About' }];
+---
+<header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+  <a href="/" class="font-serif text-xl font-semibold tracking-tight">{SITE.title}</a>
+  <nav>
+    <ul class="flex gap-6 text-sm font-medium">
+      {links.map((l) => (
+        <li>
+          <a href={l.href}
+             class:list={['transition hover:text-accent', (l.href === '/' ? path === '/' : path.startsWith(l.href)) && 'text-accent']}>
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

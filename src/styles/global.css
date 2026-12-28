@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --color-accent: #ff6b4a;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-stone-50 text-stone-900 font-sans antialiased; }
+.prose iframe { @apply aspect-video h-auto w-full rounded-lg; }
+.prose img { @apply rounded-lg; }
+.prose figcaption { @apply text-center text-sm text-stone-500; }
